@@ -1,0 +1,8 @@
+# Base de datos generada (se crea con el script de carga)
+*.db
+*.sqlite
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
