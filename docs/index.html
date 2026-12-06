@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudiantes inactivos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Estudiantes inactivos</h1>
+    <p class="descripcion">
+      Estudiantes que llevan más de 14 días sin ingresar a un curso o que nunca han ingresado.
+      Fecha de corte de los datos: 15 de noviembre de 2026.
+    </p>
+
+    <div class="filtro">
+      <select id="filtro-curso" aria-label="Filtrar por curso">
+        <option value="">Todos los cursos</option>
+      </select>
+    </div>
+
+    <p id="contador" aria-live="polite"></p>
+
+    <div class="contenedor-tabla" tabindex="0" role="region" aria-labelledby="titulo-tabla">
+      <table>
+        <caption id="titulo-tabla">Matrículas sin ingreso reciente</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Correo</th>
+            <th scope="col">Curso</th>
+            <th scope="col">Último acceso</th>
+            <th scope="col">Días sin ingresar</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
