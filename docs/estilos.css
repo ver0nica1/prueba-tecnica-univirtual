@@ -1,50 +1,176 @@
+/* Colores y fuentes de la página */
+:root {
+  --fondo: #f5f5f7;
+  --texto: #2a2a3a;
+  --titulo: #16213a;
+  --texto-suave: #6b7280;
+  --borde: #e5e7eb;
+  --encabezado-tabla: #f7f8fa;
+  --blanco: #ffffff;
+  --ambar: #b45309;
+  --lateral: #f1f1f6;
+  --fuente: "Plus Jakarta Sans", system-ui, sans-serif;
+  --fuente-numeros: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--fondo);
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #1f2933;
-  background: #f5f7fa;
+  font-family: var(--fuente);
+  color: var(--texto);
+}
+
+/* Fondo "Silver Mist" de auragradients.vercel.app: dos degradados difuminados sobre el color base.
+   En los fondos claros esa página mezcla las capas con multiply. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  filter: blur(130px);
+  pointer-events: none;
+}
+
+body::before {
+  background: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(200, 200, 210, 0.12) 28%, rgb(255, 255, 255) 18%, rgb(160, 160, 180) 68%, rgb(130, 120, 160) 100%);
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  background: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(200, 200, 210, 0.22) 34%, rgb(255, 255, 255) 66%, rgb(160, 160, 180) 82%, rgb(130, 120, 160) 100%);
+  mix-blend-mode: multiply;
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.5rem 4rem;
 }
 
-h1, .descripcion {
+h1 {
+  margin: 0 0 0.5rem;
   text-align: center;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  color: var(--titulo);
 }
 
-/* El filtro queda alineado a la derecha. */
-.filtro {
+/* Descripción a la izquierda y fecha de corte a la derecha */
+.resumen {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.25rem;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+}
+
+.resumen p {
+  margin: 0;
+}
+
+.corte {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icono {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Tarjeta blanca que contiene el filtro y la tabla */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(42, 42, 58, 0.08);
+  overflow: hidden;
+}
+
+.tarjeta-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--titulo);
+}
+
+#contador {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+/* Filtro: el ícono queda encima del select, a la izquierda */
+.filtro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--texto-suave);
+}
+
+.filtro .icono {
+  position: absolute;
+  left: 0.8rem;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
 }
 
 select {
-  padding: 0.5rem 0.9rem;
+  appearance: none;
+  padding: 0.5rem 2.25rem 0.5rem 2.5rem;
   font: inherit;
-  color: #1f2933;
-  border: 1px solid #bcccdc;
+  font-size: 0.9rem;
+  color: var(--texto);
+  background: var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 0.9rem;
+  border: 1px solid var(--borde);
   border-radius: 8px;
+  cursor: pointer;
 }
 
 /* Mientras esté elegido "Todos los cursos", el texto del filtro se ve gris. */
 select:has(option[value=""]:checked) {
-  color: #7b8794;
+  color: var(--texto-suave);
 }
 
-/* Las opciones de la lista siempre se ven oscuras. */
 option {
-  color: #1f2933;
+  color: var(--texto);
+}
+
+select:focus-visible,
+.contenedor-tabla:focus-visible,
+.lateral:focus-visible {
+  outline: 2px solid var(--titulo);
+  outline-offset: 2px;
 }
 
 /* En pantallas pequeñas la tabla se desplaza dentro de este contenedor. */
 .contenedor-tabla {
   overflow: auto;
-  max-height: 70vh;
-  background: white;
-  border: 1px solid #d9e2ec;
+  max-height: 65vh;
 }
 
 table {
@@ -52,16 +178,9 @@ table {
   border-collapse: collapse;
 }
 
-caption {
-  padding: 0.75rem;
-  font-weight: bold;
-  text-align: left;
-}
-
 th,
 td {
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid #e4e7eb;
+  padding: 1.1rem 1.25rem;
   text-align: left;
   white-space: nowrap;
 }
@@ -70,15 +189,124 @@ td {
 thead th {
   position: sticky;
   top: 0;
-  background: #243b53;
-  color: white;
+  z-index: 1;
+  background: var(--encabezado-tabla);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
 }
 
-tbody tr:nth-child(even) {
-  background: #f8fafc;
+tbody tr + tr td {
+  border-top: 1px solid var(--borde);
 }
 
-/* Los días son números: se alinean a la derecha. */
-td:last-child {
-  text-align: right;
+td.nombre {
+  font-weight: 600;
+  color: var(--titulo);
+}
+
+td.correo {
+  color: var(--texto-suave);
+}
+
+td.sin-registro {
+  color: var(--ambar);
+}
+
+td.dias {
+  font-family: var(--fuente-numeros);
+  font-weight: 700;
+}
+
+/* Los días (encabezado y números) van centrados en su columna. */
+.dias {
+  text-align: center;
+}
+
+/* Enlaces de GitHub: verticales a los lados en pantallas grandes */
+.lateral {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lateral:hover {
+  color: var(--titulo);
+}
+
+.icono-github {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+@media (min-width: 1100px) {
+  /* La página ocupa justo el alto de la pantalla: la tarjeta toma el espacio que sobra
+     y la tabla se desplaza por dentro, así la página no tiene scroll. */
+  main {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tarjeta {
+    flex: 1;
+    min-height: 18rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contenedor-tabla {
+    flex: 1;
+    max-height: none;
+  }
+
+  /* El texto se escribe en vertical y se gira para leerse de abajo hacia arriba. */
+  .lateral {
+    position: fixed;
+    color: var(--lateral);
+    bottom: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* El ícono se vuelve a girar para que no quede al revés. */
+  .lateral .icono-github {
+    transform: rotate(180deg);
+  }
+
+  /* Línea vertical que baja hasta el borde de la pantalla */
+  .lateral::before {
+    content: "";
+    width: 1px;
+    height: 6rem;
+    background: currentColor;
+  }
+
+  .lateral-izquierda {
+    left: 1.5rem;
+  }
+
+  .lateral-derecha {
+    right: 1.5rem;
+  }
+}
+
+/* En pantallas pequeñas los enlaces quedan al pie de la página */
+@media (max-width: 1099px) {
+  main {
+    padding: 1.5rem 1rem;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 1rem 1.5rem;
+  }
 }

@@ -52,21 +52,31 @@ function mostrarTabla() {
 
 function crearFila(registro) {
   const fila = document.createElement("tr");
-  const valores = [
-    registro.nombre,
-    registro.correo,
-    registro.curso,
-    registro.ultimo_acceso,
-    registro.dias_sin_ingresar,
-  ];
+  fila.append(crearCelda(registro.nombre, "nombre"));
+  fila.append(crearCelda(registro.correo, "correo"));
+  fila.append(crearCelda(registro.curso));
 
-  for (const valor of valores) {
-    const celda = document.createElement("td");
-    // Quien nunca ha ingresado no tiene días (null): se deja la celda vacía.
-    celda.textContent = valor ?? "";
-    fila.append(celda);
+  // Los datos se muestran tal como vienen de la consulta.
+  // Quien nunca ha ingresado ("Nunca ha ingresado") se resalta en otro color.
+  if (registro.dias_sin_ingresar === null) {
+    fila.append(crearCelda(registro.ultimo_acceso, "sin-registro"));
+  } else {
+    fila.append(crearCelda(registro.ultimo_acceso));
   }
+
+  // Quien nunca ha ingresado no tiene días (null): la celda queda vacía.
+  fila.append(crearCelda(registro.dias_sin_ingresar ?? "", "dias"));
   return fila;
+}
+
+// Crea una celda con un texto y, si se indica, una clase para darle estilo.
+function crearCelda(texto, clase) {
+  const celda = document.createElement("td");
+  celda.textContent = texto;
+  if (clase) {
+    celda.className = clase;
+  }
+  return celda;
 }
 
 filtroCurso.addEventListener("change", mostrarTabla);
